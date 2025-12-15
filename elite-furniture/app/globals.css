@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Brand system (premium look + affordable pricing) via CSS variables */
+:root{
+  --elite-ink: 14 16 18;       /* near-black */
+  --elite-paper: 246 244 241;  /* warm ivory */
+  --elite-gold: 208 166 92;    /* soft gold */
+  --elite-mist: 190 198 206;   /* cool mist */
+  --elite-auburn: 145 84 66;   /* warm accent */
+
+  --radius-xl: 22px;
+}
+
+.dark{
+  --elite-ink: 238 236 233;     /* inverted for dark mode */
+  --elite-paper: 10 12 14;
+  --elite-gold: 214 175 97;
+  --elite-mist: 115 125 136;
+  --elite-auburn: 186 109 86;
+}
+
+/* Base */
+html, body{
+  height: 100%;
+}
+
+body{
+  color: rgb(var(--elite-ink));
+  background: rgb(var(--elite-paper));
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Inter, Arial;
+}
+
+/* Subtle film grain */
+.noise{
+  position: relative;
+}
+.noise:before{
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+
+/* Aurora background utility */
+.aurora{
+  position: relative;
+  overflow: hidden;
+}
+.aurora:before, .aurora:after{
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(closest-side, rgba(214,175,97,0.28), transparent 55%),
+    radial-gradient(closest-side, rgba(186,109,86,0.18), transparent 60%),
+    radial-gradient(closest-side, rgba(115,125,136,0.20), transparent 62%);
+  filter: blur(30px);
+  transform: translate3d(0,0,0);
+  animation: floaty 10s ease-in-out infinite;
+}
+.aurora:after{
+  animation-duration: 14s;
+  animation-direction: reverse;
+  opacity: 0.9;
+}
+@keyframes floaty{
+  0%,100%{ transform: translate(0px,0px) scale(1); }
+  50%{ transform: translate(30px, -18px) scale(1.05); }
+}
+
+/* Elegant focus ring */
+:focus-visible{
+  outline: 2px solid rgb(var(--elite-gold));
+  outline-offset: 3px;
+}
+
+/* Glass surface */
+.glass{
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+.dark .glass{
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Price formatting */
+.price-strike{
+  text-decoration: line-through;
+  opacity: 0.65;
+}
