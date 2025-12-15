@@ -2,6 +2,7 @@
   "name": "elite-furniture",
   "private": true,
   "version": "0.1.0",
+  "engines": {"node": "22.18.0"},
   "scripts": {
     "dev": "next dev",
     "build": "next build",
